@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joyce Inengiye — UI/UX & Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --canvas:#ECEEF2; --ink:#14161B; --muted:#5E6573; --brand:#2F54EB; --redline:#E8366F;
+    --line:rgba(20,22,27,.12); --card:#F7F8FA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--canvas);scroll-behavior:smooth}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);line-height:1.55;font-size:16px;
+    background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .muted{color:var(--muted)}
+
+  header{position:sticky;top:0;z-index:5;background:rgba(236,238,242,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+  nav ul{display:flex;gap:20px;list-style:none}
+  nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--ink)}
+  .logo{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .status{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 3px rgba(31,164,99,.18)}
+
+  .hero{padding:64px 0 56px}
+  .frame-label{color:var(--brand);margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .frame{position:relative;border:1.5px solid var(--brand);background:var(--card);padding:56px 24px 52px}
+  .handle{position:absolute;width:8px;height:8px;background:var(--card);border:1.5px solid var(--brand)}
+  .handle.tl{top:-5px;left:-5px}.handle.tr{top:-5px;right:-5px}.handle.bl{bottom:-5px;left:-5px}.handle.br{bottom:-5px;right:-5px}
+  h1{font-size:clamp(40px,8vw,88px);line-height:1;letter-spacing:-.035em;font-weight:600;max-width:14ch;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--brand)}
+  .redline{position:absolute;background:var(--redline)}
+  .redline span{position:absolute;background:var(--redline);color:var(--card);padding:1px 5px;border-radius:3px;white-space:nowrap}
+  .redline.v{left:12px;top:0;height:56px;width:1px}
+  .redline.v span{left:8px;top:18px}
+  .redline.h{bottom:22px;left:24px;height:1px;width:min(420px,60%)}
+  .redline.h span{top:-10px;left:40%}
+  .cursor{position:absolute;right:8%;top:40%;display:flex;align-items:flex-start;gap:2px;animation:drift 6s ease-in-out infinite;pointer-events:none}
+  .cursor svg{width:18px;height:18px}
+  .cursor b{background:var(--brand);color:var(--card);font:500 12px "JetBrains Mono",monospace;padding:3px 7px;border-radius:0 6px 6px 6px;margin-top:14px}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-36px,18px)}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+  .hero-sub{display:grid;gap:24px;margin-top:32px}
+  .hero-sub p{max-width:56ch;color:var(--muted);font-size:18px;text-wrap:pretty}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600}
+  .btn.primary{background:var(--ink);color:var(--card)} .btn.primary:hover{background:var(--brand)}
+  .btn.ghost{border:1px solid var(--line);background:var(--card)}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;font-weight:600;line-height:1.1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--card)}
+
+  /* Featured case studies with real screens */
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px}
+  .feature-head{padding:28px 24px 8px;display:grid;gap:16px}
+  .feature h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+  .feature p{color:var(--muted);max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta div{display:flex;gap:6px}
+  .meta dt{color:var(--muted)}
+  .flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted)}
+  .flow b{font-weight:500;color:var(--ink);background:var(--canvas);border-radius:6px;padding:2px 8px}
+  .strip{display:flex;gap:16px;overflow-x:auto;padding:24px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+  .screen{flex:0 0 auto;width:180px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+  .screen img{width:100%;aspect-ratio:440/956;object-fit:cover;object-position:top;border-radius:20px;border:1px solid var(--line);background:var(--canvas);display:block;transition:transform .25s}
+  .screen:hover img{transform:translateY(-4px)}
+  .screen figcaption{color:var(--muted)}
+  .strip-hint{padding:0 24px 20px;color:var(--muted)}
+  .strip{align-items:flex-start}
+  .screen.wide{width:min(560px,82vw)}
+  .screen.wide img{aspect-ratio:auto;height:auto;object-fit:contain;border-radius:14px;background:var(--card)}
+  .screen.wide.tall img{aspect-ratio:884/1180;object-fit:cover;object-position:top}
+  .strip-group{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;padding:0 4px}
+  .strip-group span{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--brand);border-left:1px dashed var(--brand);padding-left:6px}
+  .project img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .avatar-row{display:flex;gap:16px;align-items:flex-start}
+  .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--brand);flex:0 0 auto}
+  .portrait{position:relative;margin-bottom:28px;max-width:360px}
+  .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:16px;display:block;border:1.5px solid var(--brand)}
+  .portrait figcaption{position:absolute;top:-11px;left:12px;background:var(--brand);color:var(--card);padding:2px 8px;border-radius:4px}
+
+  /* Other projects */
+  .projects{display:grid;gap:16px}
+  .project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  .project .mono.role{color:var(--brand)}
+  .project h3{font-size:21px;letter-spacing:-.015em;line-height:1.25}
+  .project p{color:var(--muted);font-size:15px}
+
+  /* Experience */
+  .timeline{display:grid;border-top:1px solid var(--line)}
+  .job{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .job h3{font-size:20px}
+  .job ul{padding-left:18px;color:var(--muted);display:grid;gap:6px;max-width:68ch}
+
+  .about{display:grid;gap:32px}
+  .about p{font-size:19px;max-width:60ch;text-wrap:pretty}
+  .about p + p{margin-top:16px;color:var(--muted);font-size:17px}
+  .skills{display:grid;gap:20px}
+  .skills h3{font-size:14px;margin-bottom:8px}
+
+  .big-mail{display:inline-block;font-size:clamp(26px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-decoration:none;border-bottom:3px solid var(--brand);word-break:break-word;margin:16px 0 28px}
+  .big-mail:hover{color:var(--brand)}
+  .socials{display:flex;gap:20px;flex-wrap:wrap}
+  footer{padding:28px 20px 40px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (min-width:760px){
+    .wrap{padding:0 32px}
+    .frame{padding:72px 56px 64px}
+    .hero-sub{grid-template-columns:1.4fr 1fr;align-items:end}
+    .cta{justify-content:flex-end}
+    .feature-head{grid-template-columns:1.3fr 1fr;padding:36px 36px 8px;align-items:start}
+    .strip{padding:28px 36px}
+    .strip-hint{padding:0 36px 24px}
+    .screen{width:200px}
+    .projects{grid-template-columns:repeat(2,1fr)}
+    .job{grid-template-columns:220px 1fr;gap:24px}
+    .about{grid-template-columns:1.4fr 1fr}
+  }
+
+  @media (max-width:600px){ nav ul{display:none} .cursor{display:none} }
+  :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="logo" href="#top">Joyce Inengiye</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="status mono"><span class="dot" aria-hidden="true"></span>Open to remote roles</span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="frame-label mono"><span>#</span> Frame — Hero / Desktop <span class="muted">1440 × 900</span></div>
+    <div class="frame reveal">
+      <span class="handle tl" aria-hidden="true"></span><span class="handle tr" aria-hidden="true"></span>
+      <span class="handle bl" aria-hidden="true"></span><span class="handle br" aria-hidden="true"></span>
+      <div class="redline v" aria-hidden="true"><span class="mono">56</span></div>
+      <h1>Research-led design for apps people <em>trust</em> with real life.</h1>
+      <div class="redline h" aria-hidden="true"><span class="mono">max 14ch</span></div>
+      <div class="cursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#2F54EB"><path d="M3 2l7 19 2.5-7.5L20 11z"/></svg>
+        <b>Joyce</b>
+      </div>
+    </div>
+    <div class="hero-sub">
+      <div class="avatar-row">
+        <img class="avatar" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-05%20at%2011.10.56%20%281%29-6Pi4Kr8a19azObXaI1WhhZA4K1tmrj.jpeg" alt="Joyce Inengiye" />
+        <p>I&apos;m a UI/UX and product designer based in Nigeria. I work across the whole process: user research, journey mapping, wireframes, high-fidelity UI and interactive Figma prototypes. Right now I&apos;m building a design system for a spatial AR operating system at Infotact Solutions.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#work">View my work ↓</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-title">Selected work</h2>
+        <span class="mono muted">6 projects · 2026</span>
+      </div>
+
+      <article class="feature" aria-labelledby="tradepadi-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">Fintech</span><span class="tag mono">Voice UI</span><span class="tag mono">Team Buildathon</span></div>
+            <h3 id="tradepadi-title">TradePadi: turning traders&apos; voices into business records</h3>
+            <p>TradePadi is a voice-to-credit ledger for market traders and retail vendors. They record daily sales, purchases and credit just by speaking in Pidgin or English, and those records build a financial profile they can use to get working capital. I worked with PMs, other designers and engineers on personas, user flows and information architecture, then designed the onboarding, business setup, voice recording and financial dashboard screens, plus the marketing website.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>Product Designer</dd></div>
+            <div><dt>Team</dt><dd>PMs, designers, FE/BE devs</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Onboard</b>→<b>Set up business</b>→<b>Speak</b>→<b>Ledger</b>→<b>Profile</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="TradePadi screens, scrollable">
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Home%20Page.png-lvlQzxsI12ZyTCEkmpSfOcWypMCPLR.webp" alt="TradePadi marketing website hero: Turn your voice into business records, with app screens and feature highlights" loading="lazy" /><figcaption class="mono">00 Website</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Splash%20screen%20%283%29-pkAXdXkCziZGLvnzyPEWmqDymZX3sa.png" alt="TradePadi splash screen with logo and tagline Your Business, Your Records, Your Growth" loading="lazy" /><figcaption class="mono">01 Splash</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Onboarding%20screen%201-bz4wiKy6OXmgCa4MU226YMBXgWDfQk.png" alt="Onboarding screen: Record with your voice, with an illustration of people speaking to a phone" loading="lazy" /><figcaption class="mono">02 Onboarding</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Onboarding%20screen%202-UmRbdsU7oN7l2bk1HtZ44dVun91iWT.png" alt="Onboarding screen: Track your business records" loading="lazy" /><figcaption class="mono">03 Onboarding</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Create%20account-bZAdoeNCyyBsdvPZggHhv4Vn2Ac0GW.png" alt="Create account form with name, email and password fields" loading="lazy" /><figcaption class="mono">04 Sign up</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Login-0y8Yvvbkz0RQZabx0roIkMjzOJUJLI.png" alt="Welcome back login screen with email or phone and password" loading="lazy" /><figcaption class="mono">05 Login</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Business%20Information-AKhSsVJCCrCfcNPtCrpAvMYWweole9.png" alt="Step 1 of 5 business setup: business name and description" loading="lazy" /><figcaption class="mono">06 Business info</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Business%20Preferences-Caxo7PLuuS55oUVH6lqSq9F697pJ2J.png" alt="Step 4 of 5 business setup: location, language, currency and start date" loading="lazy" /><figcaption class="mono">07 Preferences</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Voice%20Recording%20Active-JAnr0qz8bIJgw47aWozo1aW2w4stbF.png" alt="Record transaction screen in listening state with a red microphone and waveform" loading="lazy" /><figcaption class="mono">08 Recording</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Financial%20Profile-KSdrN3aU8aHvqvj5IM6SQYwKyJIoZ2.png" alt="Financial profile for Amina Fabrics with sales, expenses, activity chart and open balances" loading="lazy" /><figcaption class="mono">09 Financial profile</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see the website and 9 app screens →</p>
+      </article>
+
+      <article class="feature" aria-labelledby="staywell-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">Mobile app</span><span class="tag mono">Personal project</span><span class="tag mono">End-to-end flow</span></div>
+            <h3 id="staywell-title">Staywell: hotel booking from search to confirmed stay</h3>
+            <p>Staywell is a mobile hotel booking app that keeps discovery, room selection, reservations and payment simple. I designed the whole booking flow: location search, categories, filters, date and time preferences, hotel and room details, a clear price summary, and flexible payment options including card, bank transfer and pay at hotel.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Search</b>→<b>Filter</b>→<b>Dates</b>→<b>Room</b>→<b>Summary</b>→<b>Pay</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="Staywell screens, scrollable">
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/splash%20screen%20%286%29-yDMqfYQKf2wPXEFGEpmiGADq6SELRk.png" alt="Staywell splash screen with a modern villa and the tagline Book. Stay. Explore" loading="lazy" /><figcaption class="mono">01 Splash</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Sign%20up%20page-WK6T2BOihP3L8MQqDsN7g0Kh4qKHpZ.png" alt="Sign up form with email, phone, password and social sign-in options" loading="lazy" /><figcaption class="mono">02 Sign up</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/login%20page-18sYjdZYXmv1aHxj3iyUxcBwHbC64u.png" alt="Login screen with email and password fields and social login buttons" loading="lazy" /><figcaption class="mono">03 Login</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/home%20screen%20%281%29-TNWZNnewBdWhBYI1WTjNJx9SUldxmu.png" alt="Home screen with location search, hotel categories and a nearby room card" loading="lazy" /><figcaption class="mono">04 Home</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/filters%20page-iE6aoWmIe7FOnSNuvxJuieXHSpcLKW.png" alt="Filters screen with price range slider, guest rating and amenities checklist" loading="lazy" /><figcaption class="mono">05 Filters</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/hotel%20screen-8TtKSNdA449BlBLTQJIXGjpPthLcAm.png" alt="The Royal Hotel detail screen with rating, description and amenities" loading="lazy" /><figcaption class="mono">06 Hotel</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room%20screen-vfDYNwbsNDy7OE6rPUWSDCK1U7jsBz.png" alt="Deluxe Room detail screen priced at 250 dollars with room amenities" loading="lazy" /><figcaption class="mono">07 Room</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/date%20and%20preferences-p5p9L938tT2ppPpgghnG3PJ3ucRmLB.png" alt="Date and preferences screen with calendar, check-in time and number of nights" loading="lazy" /><figcaption class="mono">08 Dates</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/booking%20summary-ehTjWzycwcVtY87ZwFZF582L3TyAap.png" alt="Booking summary showing stay dates and a price breakdown totalling 870 dollars" loading="lazy" /><figcaption class="mono">09 Summary</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/payment-xcpVbbI9sbGl3TZeeYZzi19mSfPN3Q.png" alt="Payment screen with card details, bank transfer and pay at hotel options" loading="lazy" /><figcaption class="mono">10 Payment</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/order%20confirmed-mqCLxTJ4ajWjGSVF573BsH264dtRx2.png" alt="Booking confirmed screen with a check badge and back to home button" loading="lazy" /><figcaption class="mono">11 Confirmed</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see all 11 screens →</p>
+      </article>
+
+      <article class="feature" aria-labelledby="tutorlink-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">EdTech</span><span class="tag mono">Research</span><span class="tag mono">Mobile</span></div>
+            <h3 id="tutorlink-title">TutorLink: helping students find tutors they can trust</h3>
+            <p>Research showed both sides of the problem. Students and parents in Lagos had no reliable way to check a tutor before paying, and tutors were juggling bookings over WhatsApp. I mapped five competitors and built student and tutor personas. That research shaped the whole product. Onboarding asks you to pick a role first, so students and tutors each get the right sign-up. Students browse verified tutor profiles with clear rates and availability, then book and pay in one checkout. Tutors get a dashboard for their schedule and requests, plus clear earnings. An admin view gives an overview of the platform.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>Product Designer</dd></div>
+            <div><dt>Team</dt><dd>Collaborative, designers</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Research</b>→<b>Onboard</b>→<b>Find tutor</b>→<b>Book</b>→<b>Teach + earn</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="TutorLink research and screens, scrollable">
+          <div class="strip-group" aria-hidden="true"><span class="mono">Research</span></div>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/User%20Persona-8powb0jqPrGGXRbcyvQ82HVua0Cxoq.png" alt="User personas: Eniola, a 16-year-old student, and Olalekan, a 27-year-old tutor, with bios, pain points and goals" loading="lazy" /><figcaption class="mono">User personas</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Competitor%20Analysis-upcVp7gzUdMhYCOC0YfJde0LFpBYzk.png" alt="Competitor analysis comparing strengths and limitations of Superprof, Tutorful, TutorHunt, Wyzant and TeacherOn" loading="lazy" /><figcaption class="mono">Competitor analysis</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Wireframes</span></div>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Onboarding%20screen%204-YpoAyqhHYjGyJZVSn9ueWK4aPKzq75.png" alt="Low-fidelity wireframe of an onboarding screen with an image placeholder, text lines and skip and next controls" loading="lazy" /><figcaption class="mono">Onboarding</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/choose%20a%20role%20page-l3r5yI8FmOuE5WBYsYgoC6fqB4Cjja.png" alt="Low-fidelity wireframe of the choose a role page with a logo placeholder and two option cards" loading="lazy" /><figcaption class="mono">Choose role</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SIGN%20UP%20%28STUDENT%29-9kQaf2XXepWWfD5qdvQP1T3BnXhGLp.png" alt="Low-fidelity wireframe of the student create account form with four fields and a button" loading="lazy" /><figcaption class="mono">Sign up</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Student</span></div>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Splash%20screen-emdxU2k44b4GTdSK7ttgsHHX0Aw5B4.jpg" alt="TutorLink splash screen on blue with the tagline Connecting Students with the right Tutors" loading="lazy" /><figcaption class="mono">01 Splash</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/iPhone%2013%20%26%2014%20-%207-U10Tut8ZU3GYgzic5OrB4LFoaRyuHU.png" alt="Welcome screen asking the user to join as a student or a tutor, with verified, secure and quality badges" loading="lazy" /><figcaption class="mono">02 Choose role</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Sign%20Up%20page%20%281%29-NUjfIsh9v2R8NDQRMjSljbMVdhLk78.png" alt="Create your account form with a student and tutor toggle and Google and Apple sign-in" loading="lazy" /><figcaption class="mono">03 Sign up</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/TUTOR%20DETAIL%20PAGE-XlFwHnkau1yVHZuv3edDUYrcupnjZI.jpg" alt="Tutor detail page for a verified maths and physics tutor with hourly rate, student categories, availability and a Book a Session button" loading="lazy" /><figcaption class="mono">04 Tutor detail</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/CHECKOUT%20%20PAGE-yJDCjyHoSIPb87Ym16PzzrfAZ3pvfE.jpg" alt="Checkout screen with two booked sessions, a pricing breakdown totalling 18,500 naira, payment method and Confirm Booking button" loading="lazy" /><figcaption class="mono">05 Checkout</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Tutor + Admin</span></div>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/iPhone%2013%20%26%2014%20-%201-2X7SVmTRGLyO956BWIC53qbKz9XlFK.png" alt="Verified tutor profile for a physics tutor with stats, subjects, rates and languages" loading="lazy" /><figcaption class="mono">06 Tutor profile</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/iPhone%2013%20%26%2014%20-%202-Zrgiq4kvwjor9CXoetuw915rK0UzpJ.png" alt="Tutor dashboard with upcoming sessions, booking requests and weekly availability" loading="lazy" /><figcaption class="mono">07 Tutor dashboard</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Earnings-CqjBYCDAmRycRxaPUVKw2Hrwd3WQEw.png" alt="Earnings screen with monthly total, weekly breakdown chart and recent payments" loading="lazy" /><figcaption class="mono">08 Earnings</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Dasboard-60QWUCzFrMXR86PAFUXirrIBJFvxec.png" alt="Admin dashboard with user, tutor, booking and revenue totals and recent activity" loading="lazy" /><figcaption class="mono">09 Admin</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see the research, wireframes and 9 screens →</p>
+      </article>
+
+      <article class="feature" aria-labelledby="novapay-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">Fintech</span><span class="tag mono">Mobile app</span><span class="tag mono">Navigation</span></div>
+            <h3 id="novapay-title">NovaPay: a simple, intuitive way to manage money</h3>
+            <p>NovaPay is a fintech mobile app built to make everyday finance feel simple. I focused on user-friendly interfaces, clearer navigation and smooth financial interactions. Onboarding explains security up front. A four-tab navigation then gives quick access to sending money with saved beneficiaries, paying bills, tracking savings goals and checking every transfer on a clear receipt.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Tools</dt><dd>Figma</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Onboard</b>→<b>Send</b>→<b>Bills</b>→<b>Save</b>→<b>Account</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="Novapay screens, scrollable">
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/splash%20screen%20%285%29-fClAdvHZ2Y6r7EumVnQk6V6KM886C6.png" alt="NovaPay splash screen on purple with the tagline Banking made simpler" loading="lazy" /><figcaption class="mono">01 Splash</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/onboarding%20screen-wqycInBHDANEVb5ojTcbAzGksvralb.png" alt="Onboarding screen with a Novapay card and the heading Your money, more flexible" loading="lazy" /><figcaption class="mono">02 Onboarding</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/onboarding%20screen%20%281%29-BrqjPaDFkeTs4b0wr86uVJl2raaUja.png" alt="Novapay onboarding screen with a purple shield and the heading Safe and Secure" loading="lazy" /><figcaption class="mono">03 Onboarding</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/send%20money-GD6Q75jZCWJv5z9aUQlsRhejJh41VD.png" alt="Send money screen with balance, saved beneficiaries and transfer fields" loading="lazy" /><figcaption class="mono">04 Send money</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/successful%20payment-hd0m27OGrQkdktaxHdsGNbwsAiKBgM.png" alt="Successful transfer screen showing 40,000 naira sent and transaction details" loading="lazy" /><figcaption class="mono">05 Receipt</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bills%20and%20utilities-6UWv4DKZzXVN8hBVklyhyC0ZWYEg0v.png" alt="Bills and utilities grid with airtime, data, electricity and recent payments" loading="lazy" /><figcaption class="mono">06 Bills</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/savings-c8fHVlAJWKLWB8jt0CFKiowFgwtkfH.png" alt="Savings screen with total savings and progress for three savings goals" loading="lazy" /><figcaption class="mono">07 Savings</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/account-UENgY4zTSaipMsbyQDF5XLQ49aOjHo.png" alt="Account screen with profile and settings menu" loading="lazy" /><figcaption class="mono">08 Account</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see all 8 screens →</p>
+      </article>
+
+      <article class="feature" aria-labelledby="tripveil-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">Travel safety</span><span class="tag mono">Mobile + Web</span><span class="tag mono">Research</span></div>
+            <h3 id="tripveil-title">TripVeil: helping solo travellers feel safe and confident</h3>
+            <p>TripVeil is a travel safety platform for solo travellers. I worked with a multidisciplinary team on research and user-centred solutions. The core flow is simple: create a trip, add emergency contacts and pick a check-in schedule. If a check-in is missed or SOS is tapped, contacts are alerted with your live location. I designed the mobile app, a web dashboard in light and dark mode, and the marketing site.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>Product Designer</dd></div>
+            <div><dt>Team</dt><dd>Multidisciplinary</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Create trip</b>→<b>Contacts</b>→<b>Check-ins</b>→<b>SOS</b>→<b>Live location</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="TripVeil mobile and web screens, scrollable">
+          <div class="strip-group" aria-hidden="true"><span class="mono">Mobile</span></div>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Splash%20screen%20%284%29-bWFfVQCc3NzWQIH78BVjeBH4naaVM7.png" alt="TripVeil splash screen with a hiker silhouette and the tagline Your safety companion on every ride" loading="lazy" /><figcaption class="mono">01 Splash</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6.%20home%20page-XsbGHAm0XX7ijZ5AGgSoBmYNudo5Hk.png" alt="Home screen showing safety status SAFE with a check-in button and trip progress cards" loading="lazy" /><figcaption class="mono">02 Home</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/7.%20Create%20trip-zuIVIfpkrmJzwm6mDz8fQSevcHLscP.png" alt="Create a new trip with destination, travel dates, trip name and trip type" loading="lazy" /><figcaption class="mono">03 Create trip</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/8.%20Enter%20trip%20details-OjCutSHYNFs4s8ctuJLU8YzyFQlomz.png" alt="Trip details form with travel companions, accommodation and notes" loading="lazy" /><figcaption class="mono">04 Trip details</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/9.%20Emergency%20Contacts-QaZyian4OcZsjn7BnjQll2oee5qWsY.png" alt="Emergency contacts list with an option to add a contact" loading="lazy" /><figcaption class="mono">05 Contacts</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/10.%20Enter%20Destination%2C%20Travel%20time%2C%20Travel%20name-Kx1c6McyfeGTJqunKXTePeC9M6McX3.png" alt="Trip summary listing destination, travel type, accommodation, companions and contacts" loading="lazy" /><figcaption class="mono">06 Summary</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/21.%20Emergency%20Contact-rHE3CbuV4PZKWMuwRHqQBp0m6Hnpaw.png" alt="Alert triggered screen confirming three emergency contacts were notified" loading="lazy" /><figcaption class="mono">07 Alert sent</figcaption></figure>
+          <figure class="screen"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/22.%20Location%20Shared-lt1d7vHgNfBgE9bjm8pd5XMj365bR3.png" alt="Live location screen showing a shared location pin in Lagos with high accuracy" loading="lazy" /><figcaption class="mono">08 Live location</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Web</span></div>
+          <figure class="screen wide tall"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Landing%20page-oLC5qyZd2hWpFkbPNcIsVgOglHyxoq.png" alt="TripVeil marketing site: Travel Solo. Stay Safe. hero, feature cards and how it works steps" loading="lazy" /><figcaption class="mono">09 Website</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4.%20Homepage%20%28Trip%20management%29%20%281%29-KKX46U5CAKTm76MnqnslRlpwux81gW.png" alt="Web dashboard in light mode with trip stats, next check-in and recent trips table" loading="lazy" /><figcaption class="mono">10 Dashboard · light</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4.%20Homepage%20%28Trip%20management%29-IKegP6kqMS80gvvhb2QibZ7EZlIyRL.png" alt="The same web dashboard in dark mode" loading="lazy" /><figcaption class="mono">11 Dashboard · dark</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/5.%20Create%20Trip-JGUNFLECghPnfj5GL5sWZacreYEfwA.png" alt="Create new trip form on web with dates, accommodation and trip type" loading="lazy" /><figcaption class="mono">12 Create trip</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/8.Check%20in%20schedule-8pFRGQ3demKu3DvuUjPpKiwjaXoNiU.png" alt="Check-in frequency options with a custom schedule for frequency, time and time zone" loading="lazy" /><figcaption class="mono">13 Check-in schedule</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/6.%20Trip%20Details-Xteu9KuzKCqTKFWOqbePxpdGIecBoU.png" alt="Trip details with emergency contacts beside a map and a Start Monitoring button" loading="lazy" /><figcaption class="mono">14 Trip details</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/12.%20sos%20interface-5N6vsmsyhVEbNKBmoCH0RMGCcUbQVC.png" alt="Red SOS screen with a large tap-to-trigger button and call, share location and cancel actions" loading="lazy" /><figcaption class="mono">15 SOS</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/14.%20Community%20Reviews-0nM25aJ8PKZqWcJK12wtEUqHsAStn1.png" alt="Community reviews of destinations with safety ratings and a solo-traveller-friendly filter" loading="lazy" /><figcaption class="mono">16 Community</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see 8 mobile screens and 8 web screens →</p>
+      </article>
+
+      <article class="feature" aria-labelledby="spatial-title">
+        <div class="feature-head">
+          <div style="display:grid;gap:14px">
+            <div class="tags"><span class="tag mono">Spatial computing</span><span class="tag mono">Design system</span><span class="tag mono">Internship</span></div>
+            <h3 id="spatial-title">Spatial AR OS: designing beyond the screen</h3>
+            <p>At Infotact Solutions I designed a design system for a spatial AR operating system. Flat-screen patterns break down once you add depth and movement, so I started with secondary research into Apple visionOS and Meta Horizon OS guidelines. Each finding became a rule: keep panels at eye level, select with gaze and pinch, make every control at least 48dp, and keep text on one flat plane. I mapped how a trainee moves through a repair task by gaze and gesture, including what happens when tracking fails. That work became a component spec covering button states, sizes by viewing distance, gestures and design tokens.</p>
+          </div>
+          <dl class="meta mono" style="display:grid;gap:8px">
+            <div><dt>Role</dt><dd>UI/UX Design Intern</dd></div>
+            <div><dt>Company</dt><dd>Infotact Solutions</dd></div>
+            <div><dt>Tools</dt><dd>Figma, Spline</dd></div>
+            <div class="flow" style="margin-top:6px"><b>Research</b>→<b>Rules</b>→<b>Interaction map</b>→<b>Components</b>→<b>Tokens</b></div>
+          </dl>
+        </div>
+        <div class="strip" tabindex="0" aria-label="Spatial AR OS research and design system, scrollable">
+          <div class="strip-group" aria-hidden="true"><span class="mono">Overview</span></div>
+          <figure class="screen wide tall"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-10%20at%2015.26.30%201-kdd9lJ8EmZoDC21aRNQe9844wc9HGk.png" alt="Spatial AR Operating System project overview: objectives, design challenge, design approach, deliverables and tools" loading="lazy" /><figcaption class="mono">01 Project overview</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Research</span></div>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Secondary%20research%20findings-iWJuzEr5PUJpxZAzhq6I67MKgiHOBm.png" alt="Five secondary research cards on field of view, interaction methods, physical effort, selection reliability and depth, each with a finding, source and design implication" loading="lazy" /><figcaption class="mono">02 Secondary research</figcaption></figure>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gaze%20and%20Gesture%20interaction%20diagram-k0cNWgAGlTktDC1AO7ofKUDjfg1tjf.png" alt="Gaze and gesture flow diagram: look, highlight, pinch, view instructions and complete task, with error recovery for each step" loading="lazy" /><figcaption class="mono">03 Gaze + gesture flow</figcaption></figure>
+          <div class="strip-group" aria-hidden="true"><span class="mono">Design system</span></div>
+          <figure class="screen wide"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-10%20at%2016.14.07%201-mpzTDWLWECwWsibq26o7Qmyf3HMrd6.png" alt="Component specification: button states, button sizes by viewing distance, spatial menu, gesture mapping, interaction rules and design tokens" loading="lazy" /><figcaption class="mono">04 Component spec</figcaption></figure>
+        </div>
+        <p class="strip-hint mono">Scroll sideways to see the overview, research and design system →</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="exp-title">Experience</h2>
+        <a class="mono" href="https://blobs.vusercontent.net/blob/joyce_cv-KjQL6Fn0rUIXo3gyGz3Lt4ChZEXRB3.pdf">Download CV (PDF) ↗</a>
+      </div>
+      <div class="timeline">
+        <div class="job">
+          <div><span class="mono muted">2026 — Dec 2026</span></div>
+          <div style="display:grid;gap:10px">
+            <h3>UI/UX Design Intern <span class="muted">· Infotact Solutions</span></h3>
+            <ul>
+              <li>Designing a design system for a spatial AR operating system, including interaction patterns for gaze, gesture, reach and depth.</li>
+              <li>Built reusable Figma components and prototyped 3D materials and spatial interface components in Spline.</li>
+              <li>Run user research and usability reviews, then iterate from wireframes to high-fidelity prototypes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div><span class="mono muted">Completed Jul 2026</span></div>
+          <div style="display:grid;gap:10px">
+            <h3>Product Design Intern <span class="muted">· Decodelabs</span></h3>
+            <ul>
+              <li>Produced wireframes and interface layouts for product concepts, making navigation clearer and visuals more consistent.</li>
+              <li>Turned product ideas into structured design solutions through assignments, critique and iteration.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div><span class="mono muted">2026</span></div>
+          <div style="display:grid;gap:10px">
+            <h3>UI/UX Design Programme <span class="muted">· TechCrush</span></h3>
+            <ul>
+              <li>Studied user research, wireframing, prototyping and design thinking in Figma, and took part in the TechCrush Buildathon Challenge.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <h2 id="about-title" style="margin-bottom:24px">About</h2>
+        <p>I am Joyce Inengiye, a passionate and detail-oriented UI/UX Designer with a background in product design and a strong interest in creating intuitive, accessible, and user-centered digital experiences.</p>
+        <p>I am trained at TechCrush and have gained practical experience through design internships at Decodelabs and Infotact Solutions. My experience includes conducting user research, developing user flows, creating wireframes, designing high-fidelity interfaces, and building interactive prototypes using Figma.</p>
+        <p>I have also collaborated with cross-functional teams of product managers, developers, designers, and technical writers to develop digital solutions, including a Voice-to-Ledger platform. Working on diverse projects has strengthened my problem-solving, communication, teamwork, and creative thinking skills.</p>
+        <p>Beyond design, I am a fifth-year medical student and entrepreneur. These experiences have helped me develop empathy, critical thinking, attention to detail, and the ability to understand people&apos;s needs from different perspectives.</p>
+        <p>I am passionate about continuous learning, exploring innovative design solutions, and transforming complex problems into simple, meaningful user experiences. I look forward to contributing to impactful products while growing as a designer.</p>
+      </div>
+      <div class="skills">
+        <figure class="portrait">
+          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-05%20at%2011.10.56%20%281%29-6Pi4Kr8a19azObXaI1WhhZA4K1tmrj.jpeg" alt="Portrait of Joyce Inengiye smiling with arms crossed, wearing a pink top" loading="lazy" />
+          <figcaption class="mono">Joyce.jpg</figcaption>
+        </figure>
+        <div><h3>Design</h3><div class="tags"><span class="tag mono">Figma</span><span class="tag mono">Spline</span><span class="tag mono">Prototyping</span><span class="tag mono">Design systems</span><span class="tag mono">Responsive web &amp; mobile</span><span class="tag mono">Dashboards</span></div></div>
+        <div><h3>Research &amp; UX</h3><div class="tags"><span class="tag mono">User interviews</span><span class="tag mono">Personas</span><span class="tag mono">Journey mapping</span><span class="tag mono">User flows</span><span class="tag mono">Information architecture</span><span class="tag mono">Accessibility</span></div></div>
+        <div><h3>Process</h3><div class="tags"><span class="tag mono">Design thinking</span><span class="tag mono">PM/Dev collaboration</span><span class="tag mono">Documentation</span><span class="tag mono">Iteration</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <span class="mono muted" id="contact-title">Hiring, or need a designer on your team? Let&apos;s talk.</span><br />
+      <a class="big-mail" href="mailto:joyceinengiye@gmail.com">joyceinengiye@gmail.com</a>
+      <div class="socials">
+        <a href="https://linkedin.com/in/joyce-inengiye-58017a3a9" class="mono" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="tel:+2349116170663" class="mono">+234 911 617 0663</a>
+        <a href="https://blobs.vusercontent.net/blob/joyce_cv-KjQL6Fn0rUIXo3gyGz3Lt4ChZEXRB3.pdf" class="mono">CV (PDF) ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono">
+  <span>© 2026 Joyce Inengiye</span>
+  <span>Nigeria · Open to remote</span>
+</footer>
+</body>
+</html>
